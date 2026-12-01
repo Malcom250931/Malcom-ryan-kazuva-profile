@@ -1,0 +1,483 @@
+/* ==========================================================
+   Malcom Kazuva - Profile page
+   Mobile-first custom CSS (Assignment 1: plain CSS for everything).
+
+   ========================================================== */
+
+:root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --indigo: #4338ca;
+    --sky: #38bdf8;
+    --accent: #e0f2fe;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #475569;
+    --border: #dbeafe;
+    --shadow: rgba(30, 58, 138, 0.1);
+
+    /* Spacing scale (box model) */
+    --space-sm: 0.75rem;
+    --space-md: 1.25rem;
+    --space-lg: 2rem;
+
+    /* Typography scale */
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-h3: 1.25rem;
+    --text-h2: 1.6rem;
+}
+
+/* ---------- Base (mobile, ~375px) ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.page {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--text);
+    min-width: 320px;
+    background-color: #eef3fb;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(67, 56, 202, 0.12), transparent 45%);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+main {
+    max-width: 1000px;
+    margin: var(--space-md) auto;
+    padding: 0 var(--space-sm) var(--space-lg);
+}
+
+/* Cards */
+main section,
+main .quick-facts {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px var(--shadow);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+    scroll-margin-top: 1rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+    main section:hover,
+    main .quick-facts:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 38px rgba(30, 58, 138, 0.16);
+    }
+}
+
+main h2,
+main h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-sm);
+    color: var(--primary-dark);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+main h2 {
+    font-size: var(--text-h2);
+}
+
+main h3 {
+    font-size: var(--text-h3);
+}
+
+/* Short gradient underline under every section heading */
+main h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--sky));
+}
+
+main p {
+    margin: 0 0 var(--space-sm);
+    color: var(--muted);
+}
+
+/* About: CSS Grid, single column on mobile */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    align-items: center;
+    text-align: center;
+}
+
+.profile-layout h2::after {
+    margin-inline: auto;
+}
+
+.profile-pic {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    display: block;
+    margin: 0 auto;
+    box-shadow:
+        0 0 0 4px var(--primary),
+        0 16px 30px rgba(29, 78, 216, 0.3);
+}
+
+/* Call-to-action link in the About section */
+main .btn {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--indigo));
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(29, 78, 216, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(29, 78, 216, 0.4);
+}
+
+main .btn:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+}
+
+/* Skills: CSS Grid with auto-fit/minmax so tiles reflow by themselves */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: var(--space-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.skills li {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    color: var(--primary-dark);
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 0.7rem 0.75rem;
+    font-weight: bold;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skills li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(29, 78, 216, 0.18);
+}
+
+/* Quick facts: a grid of small fact cards */
+main .quick-facts {
+    background: linear-gradient(135deg, var(--accent), #ffffff);
+    border-left: 5px solid var(--primary);
+}
+
+.quick-facts ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.quick-facts li {
+    position: relative;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.quick-facts li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0.85rem;
+    top: 0.75rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    line-height: 1.4rem;
+    text-align: center;
+}
+
+footer {
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+    text-align: center;
+    padding: var(--space-md) var(--space-sm);
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* ---------- Header and navigation ---------- */
+header {
+    background: linear-gradient(135deg, #2563eb, #1e40af 55%, #312e81);
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem 1.75rem;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 10px 25px rgba(30, 58, 138, 0.25);
+}
+
+header h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+header .tagline {
+    display: inline-block;
+    margin: 0;
+    padding: 0.25rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+nav {
+    margin-top: 1.5rem;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: block;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+nav a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ---------- Contact form ---------- */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 42rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contact-form label {
+    font-weight: bold;
+    color: #111827;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #1e293b;
+    font: inherit;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.5);
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--primary), var(--indigo));
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
+}
+
+.contact-form button:hover {
+    background: linear-gradient(90deg, var(--primary-dark), #3730a3);
+}
+
+.contact-form button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.8);
+}
+
+.form-status {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #14532d;
+    font-weight: bold;
+}
+
+.form-status[hidden] {
+    display: none;
+}
+
+/* ---------- Tablet (>= 768px) ---------- */
+@media (min-width: 768px) {
+    header {
+        padding: 3rem 1rem 2.5rem;
+    }
+
+    header h1 {
+        font-size: 3rem;
+    }
+
+    header .tagline {
+        font-size: 1rem;
+    }
+
+    nav ul {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    nav a {
+        font-size: 1rem;
+    }
+
+    .contact-form button {
+        width: auto;
+        align-self: flex-start;
+    }
+
+    main {
+        margin: var(--space-lg) auto;
+        padding: 0 var(--space-md) var(--space-lg);
+    }
+
+    main section,
+    main .quick-facts {
+        padding: var(--space-lg);
+        margin-bottom: var(--space-lg);
+    }
+
+    main h2 {
+        font-size: 1.85rem;
+    }
+
+    .profile-layout {
+        grid-template-columns: 220px 1fr;
+        gap: var(--space-lg);
+        text-align: left;
+    }
+
+    .profile-layout h2::after {
+        margin-inline: 0;
+    }
+
+    .profile-pic {
+        width: 190px;
+        height: 190px;
+    }
+
+    .quick-facts ul {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- Desktop (>= 1280px) ---------- */
+@media (min-width: 1280px) {
+    body.page {
+        font-size: var(--text-lg);
+    }
+
+    main h2 {
+        font-size: 2.1rem;
+    }
+
+    .profile-layout {
+        grid-template-columns: 260px 1fr;
+    }
+
+    .profile-pic {
+        width: 230px;
+        height: 230px;
+    }
+}
+
+/* ---------- Accessibility: respect reduced-motion setting ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
